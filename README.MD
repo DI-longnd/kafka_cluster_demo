@@ -1,8 +1,6 @@
 # Kafka Cluster on Docker (KRaft Mode)
 
-Dự án này cung cấp một thiết lập Docker Compose hoàn chỉnh để tạo ra một cluster Apache Kafka gồm 3 node trên máy local. Cluster được chạy ở chế độ **KRaft**, loại bỏ hoàn toàn sự phụ thuộc vào ZooKeeper, giúp kiến trúc đơn giản và hiện đại hơn.
-
-Thiết lập này mô phỏng một môi trường "real-world" thu nhỏ, bao gồm giao diện web để quản lý và các ví dụ Producer/Consumer bằng Python để minh họa một luồng dữ liệu thời gian thực có khả năng chịu lỗi.
+Dự án này cung cấp một thiết lập Docker Compose hoàn chỉnh để tạo ra một cluster Apache Kafka gồm 3 node trên máy local. Cluster được chạy ở chế độ **KRaft**
 
 ## ✨ Các tính năng chính
 
@@ -44,7 +42,6 @@ cd <TÊN_THƯ_MỤC_DỰ_ÁN>
 
 ### Bước 2: Thiết lập Môi trường Python
 
-Chúng ta sẽ tạo một môi trường ảo riêng cho dự án để cài đặt các thư viện cần thiết.
 
 ```bash
 # 1. Tạo môi trường ảo trong thư mục .venv
@@ -56,7 +53,6 @@ uv pip install kafka-python
 
 ### Bước 3: Chuẩn bị Thư mục Dữ liệu
 
-Cluster Kafka cần các thư mục trên máy của bạn để lưu trữ dữ liệu một cách bền bỉ.
 
 ```bash
 mkdir -p kafka1/data kafka2/data kafka3/data
@@ -68,12 +64,10 @@ sudo chmod -R 777 kafka1/data kafka2/data kafka3/data
 
 ### Bước 4: Khởi động Kafka Cluster
 
-Bây giờ, hãy dựng toàn bộ hạ tầng (3 broker Kafka + Kafka UI) bằng một lệnh duy nhất.
 
 ```bash
 docker-compose up -d
 ```
-Đợi khoảng 1-2 phút để các broker có thời gian khởi động hoàn toàn và bầu cử controller. Bạn có thể kiểm tra trạng thái bằng lệnh:
 ```bash
 docker-compose ps
 ```
@@ -81,7 +75,7 @@ Khi thấy cả 4 container (`kafka1`, `kafka2`, `kafka3`, `kafka-ui`) đều c�
 
 ### Bước 5: Tạo Topic
 
-Chúng ta sẽ tạo một topic tên là `iot-sensors` để mô phỏng dữ liệu từ cảm biến.
+Tạo một topic tên là `iot-sensors` để mô phỏng dữ liệu từ cảm biến.
 
 ```bash
 docker-compose exec kafka1 kafka-topics \
@@ -131,7 +125,6 @@ python producer.py
 
 ## 🛡️ Thử nghiệm Khả năng chịu lỗi (Fault Tolerance)
 
-Đây là bài kiểm tra để chứng minh sức mạnh của cluster.
 
 1.  Để cho `consumer.py` vẫn đang chạy.
 2.  Chạy lại `producer.py` để gửi một luồng dữ liệu mới.
@@ -145,7 +138,6 @@ python producer.py
 
 ## 🧹 Dọn dẹp
 
-Sau khi đã thử nghiệm xong, hãy tắt và xóa toàn bộ cluster bằng lệnh sau:
 
 ```bash
 # Dừng và xóa các container, network
